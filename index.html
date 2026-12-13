@@ -133,6 +133,157 @@
       background-color: #047857;
     }
 
+    /* แถบแจ้งเตือนรายการที่เพิ่งยืม */
+    .borrow-toast {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-left: 5px solid #059669;
+      color: #065f46;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .borrow-toast.visible {
+      display: flex;
+    }
+
+    .toast-close {
+      background: transparent;
+      color: #065f46;
+      padding: 2px 8px;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .toast-close:hover {
+      background: rgba(5, 150, 105, 0.12);
+    }
+
+    /* แบนเนอร์โฆษณาซาลาเปาป้าลูซี่ */
+    .lucy-ad-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .lucy-ad-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lucy-ad-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .lucy-bun-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      border: 2px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .lucy-ad-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #92400e;
+      background-color: #fde68a;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      margin-bottom: 2px;
+    }
+
+    .lucy-ad-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .lucy-ad-sub {
+      font-size: 0.84rem;
+      color: #92400e;
+    }
+
+    .lucy-ad-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-lucy {
+      background-color: #d97706;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-lucy:hover {
+      background-color: #b45309;
+    }
+
+    .btn-lucy-hide {
+      background-color: transparent;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-lucy-hide:hover {
+      background-color: rgba(217, 119, 6, 0.12);
+    }
+
+    .lucy-ad-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #f59e0b;
+      font-size: 0.85rem;
+      color: #78350f;
+    }
+
+    .lucy-ad-drawer.open {
+      display: block;
+    }
+
+    .lucy-menu-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .lucy-menu-list li {
+      background-color: rgba(255, 255, 255, 0.75);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #fde68a;
+    }
+
     /* แผงแสดง Error บนหน้าจอ */
     .error-panel {
       display: none;
@@ -295,6 +446,38 @@
       </form>
     </section>
 
+    <!-- แถบแจ้งเตือนรายการที่เพิ่งบันทึก -->
+    <div id="borrowToast" class="borrow-toast" role="status" aria-live="polite">
+      <div id="borrowToastText"></div>
+      <button type="button" class="toast-close" onclick="hideBorrowToast()" aria-label="ปิดข้อความแจ้งเตือน">×</button>
+    </div>
+
+    <!-- แบนเนอร์โฆษณาซาลาเปาป้าลูซี่ -->
+    <aside id="lucyAdBanner" class="lucy-ad-banner" aria-label="โฆษณาซาลาเปาป้าลูซี่">
+      <div class="lucy-ad-top">
+        <div class="lucy-ad-main">
+          <div class="lucy-bun-icon" aria-hidden="true">🥟</div>
+          <div>
+            <span class="lucy-ad-tag">สปอนเซอร์ประจำหน้าเว็บ</span>
+            <div class="lucy-ad-title">ซาลาเปาป้าลูซี่ — แป้งนุ่มละมุน ไส้แน่นถึงใจ</div>
+            <div class="lucy-ad-sub">ยืมของเสร็จแล้วแวะเติมพลัง! นึ่งร้อนๆ ทุกเช้า ครบทั้งสายคาวและสายหวาน</div>
+          </div>
+        </div>
+        <div class="lucy-ad-actions">
+          <button type="button" id="lucyMenuBtn" class="btn-lucy" onclick="toggleLucyMenu()">ดูไส้เด็ดป้าลูซี่</button>
+          <button type="button" class="btn-lucy-hide" onclick="hideLucyBanner()">ซ่อนโฆษณา</button>
+        </div>
+      </div>
+      <div id="lucyAdDrawer" class="lucy-ad-drawer">
+        <strong>เมนูแนะนำจากซาลาเปาป้าลูซี่:</strong>
+        <ul class="lucy-menu-list">
+          <li><strong>หมูสับไข่เค็ม:</strong> หมูนุ่มฉ่ำ หอมพริกไทย ไข่เค็มเต็มคำ</li>
+          <li><strong>ครีมวนิลานมสด:</strong> หอมละมุน ไม่เลี่ยน กินคู่ชา-กาแฟฟินสุด</li>
+          <li><strong>หมูแดงสูตรป้า:</strong> ซอสฉ่ำ รสกลมกล่อม ขายดีอันดับ 1</li>
+        </ul>
+      </div>
+    </aside>
+
     <!-- แผงแสดง Error บนหน้าจอ -->
     <div id="errorPanel" class="error-panel" role="alert">
       <div class="error-title">⚠️ เกิดข้อผิดพลาดในการเชื่อมต่อข้อมูล</div>
@@ -339,6 +522,11 @@
     const itemError = document.getElementById('itemError');
     const borrowerError = document.getElementById('borrowerError');
     const submitBtn = document.getElementById('submitBtn');
+    const borrowToast = document.getElementById('borrowToast');
+    const borrowToastText = document.getElementById('borrowToastText');
+    const lucyAdBanner = document.getElementById('lucyAdBanner');
+    const lucyAdDrawer = document.getElementById('lucyAdDrawer');
+    const lucyMenuBtn = document.getElementById('lucyMenuBtn');
 
     function showError(message, detail = '') {
       errorMessage.textContent = message;
@@ -355,6 +543,26 @@
       errorPanel.classList.remove('visible');
       errorMessage.textContent = '';
       errorDetail.textContent = '';
+    }
+
+    function showBorrowToast(itemValue, borrowerValue) {
+      borrowToastText.innerHTML =
+        `บันทึกรายการยืมแล้ว: <strong>${escapeHTML(itemValue)}</strong> โดย <strong>${escapeHTML(borrowerValue)}</strong> (สถานะ: ยืมอยู่) — <em>อย่าลืมคืนตรงเวลา แล้วแวะอุดหนุนซาลาเปาป้าลูซี่ได้นะ!</em>`;
+      borrowToast.classList.add('visible');
+    }
+
+    function hideBorrowToast() {
+      borrowToast.classList.remove('visible');
+      borrowToastText.innerHTML = '';
+    }
+
+    function toggleLucyMenu() {
+      const isOpen = lucyAdDrawer.classList.toggle('open');
+      lucyMenuBtn.textContent = isOpen ? 'ซ่อนเมนูไส้เด็ด' : 'ดูไส้เด็ดป้าลูซี่';
+    }
+
+    function hideLucyBanner() {
+      lucyAdBanner.style.display = 'none';
     }
 
     function clearFieldErrors() {
@@ -467,6 +675,7 @@
 
         borrowForm.reset();
         clearFieldErrors();
+        showBorrowToast(itemValue, borrowerValue);
         await fetchBorrowData();
       } catch (err) {
         showError('เกิดข้อผิดพลาดระหว่างการบันทึกข้อมูล (Network / Runtime Error)', err.stack || err.message);
