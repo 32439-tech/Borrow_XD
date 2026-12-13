@@ -11,6 +11,12 @@
       padding: 0;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: #f3f4f6;
@@ -20,6 +26,7 @@
     }
 
     .container {
+      width: 100%;
       max-width: 1080px;
       margin: 0 auto;
     }
@@ -60,13 +67,50 @@
       cursor: not-allowed;
     }
 
-    /* กล่องฟอร์มเพิ่มรายการยืม */
+    /* แท็บเมนูหลัก */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      background-color: #e5e7eb;
+      color: #374151;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .tab-btn:hover {
+      background-color: #d1d5db;
+    }
+
+    .tab-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* กล่องฟอร์มเพิ่มรายการยืม / ค้นหา */
     .form-card {
       background-color: #ffffff;
       border-radius: 8px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
       padding: 16px;
       margin-bottom: 16px;
+      width: 100%;
     }
 
     .form-title {
@@ -83,9 +127,17 @@
       align-items: start;
     }
 
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
     .form-group {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .form-group label {
@@ -98,6 +150,7 @@
     .form-group input,
     .form-group select {
       width: 100%;
+      max-width: 100%;
       padding: 9px 12px;
       border: 1px solid #d1d5db;
       border-radius: 6px;
@@ -135,6 +188,52 @@
       background-color: #047857;
     }
 
+    .search-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .search-count {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .btn-clear-search {
+      background-color: #e5e7eb;
+      color: #374151;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn-clear-search:hover {
+      background-color: #d1d5db;
+    }
+
+    .query-preview {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #374151;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+
+    mark.search-highlight {
+      background-color: #fef08a;
+      color: #111827;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
     /* แถบแจ้งเตือนรายการที่เพิ่งยืม */
     .borrow-toast {
       display: none;
@@ -149,6 +248,7 @@
       border-radius: 8px;
       margin-bottom: 16px;
       font-size: 0.9rem;
+      word-break: break-word;
     }
 
     .borrow-toast.visible {
@@ -161,6 +261,7 @@
       padding: 2px 8px;
       font-size: 1rem;
       line-height: 1.2;
+      flex-shrink: 0;
     }
 
     .toast-close:hover {
@@ -175,6 +276,7 @@
       padding: 14px 16px;
       margin-bottom: 16px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      width: 100%;
     }
 
     .lucy-ad-top {
@@ -190,7 +292,7 @@
       align-items: center;
       gap: 12px;
       flex: 1;
-      min-width: 220px;
+      min-width: 0;
     }
 
     .lucy-bun-icon {
@@ -222,16 +324,19 @@
       font-size: 0.98rem;
       font-weight: 700;
       color: #78350f;
+      word-break: break-word;
     }
 
     .lucy-ad-sub {
       font-size: 0.84rem;
       color: #92400e;
+      word-break: break-word;
     }
 
     .lucy-ad-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -320,6 +425,7 @@
       border-radius: 4px;
       margin-top: 6px;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     /* กล่องตารางป้องกันการล้นจอ iPad */
@@ -328,14 +434,14 @@
       border-radius: 8px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
       width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      overflow: hidden;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      table-layout: fixed; /* บังคับขนาดคอลัมน์ให้พอดีจอ iPad */
+      table-layout: fixed;
     }
 
     th, td {
@@ -351,7 +457,6 @@
       background-color: #f9fafb;
       font-weight: 600;
       color: #374151;
-      white-space: nowrap;
     }
 
     tr:last-child td {
@@ -362,13 +467,13 @@
       background-color: #f9fafb;
     }
 
-    /* สัดส่วนคอลัมน์ให้พอดีกับหน้าจอแนวตั้งและแนวนอนของ iPad (768px - 1024px) */
-    .col-id { width: 8%; }
+    /* สัดส่วนคอลัมน์สำหรับหน้าจอ >= 700px (iPad แนวตั้ง/แนวนอน/Split View กว้าง) */
+    .col-id { width: 7%; }
     .col-item { width: 22%; }
     .col-borrower { width: 18%; }
     .col-status { width: 13%; }
     .col-date { width: 17%; }
-    .col-actions { width: 22%; }
+    .col-actions { width: 23%; }
 
     /* ปุ่มจัดการในแต่ละแถว */
     .action-group {
@@ -378,7 +483,7 @@
     }
 
     .btn-row {
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 0.78rem;
       border-radius: 5px;
       white-space: nowrap;
@@ -497,28 +602,144 @@
       color: #6b7280;
     }
 
-    /* ปรับขนาดตัวอักษรและระยะห่างเมื่อเป็น iPad แนวตั้งหรือหน้าจอแคบ */
-    @media (max-width: 820px) {
+    /* ปรับฟอร์มและตารางสำหรับ iPad แนวตั้งหรือหน้าจอขนาดกลาง (700px - 860px) */
+    @media (max-width: 860px) {
       body {
         padding: 12px;
       }
-      .form-grid {
+      .form-grid,
+      .search-grid {
         grid-template-columns: 1fr;
       }
       .btn-submit {
         margin-top: 0;
         width: 100%;
+        min-height: 44px;
       }
       th, td {
-        padding: 10px 8px;
-        font-size: 0.85rem;
+        padding: 10px 6px;
+        font-size: 0.84rem;
       }
-      .col-id { width: 8%; }
+      .col-id { width: 7%; }
       .col-item { width: 21%; }
       .col-borrower { width: 17%; }
       .col-status { width: 13%; }
       .col-date { width: 17%; }
-      .col-actions { width: 24%; }
+      .col-actions { width: 25%; }
+    }
+
+    /* หน้าจอแคบกว่า 700px (iPad Split View แคบ / มือถือ): เปลี่ยนตารางเป็นการ์ด 1 แถวต่อ 1 ใบ */
+    @media (max-width: 699px) {
+      .table-wrapper {
+        background-color: transparent;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+
+      tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      tbody tr:hover td {
+        background-color: transparent;
+      }
+
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 0.92rem;
+        text-align: right;
+      }
+
+      tbody td[data-label]::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #6b7280;
+        font-size: 0.84rem;
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      tbody td > strong,
+      tbody td > span {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+
+      /* เซลล์สถานะว่างหรือโหลดข้อมูล */
+      tbody td.state-message {
+        display: block;
+        text-align: center;
+        padding: 28px 12px;
+        border-bottom: none;
+      }
+
+      tbody td.state-message::before {
+        content: none;
+      }
+
+      /* ปุ่มจัดการอยู่ด้านล่างสุดของการ์ด สูงอย่างน้อย 44px */
+      tbody td.td-actions {
+        display: block;
+        border-bottom: none;
+        padding-top: 12px;
+        padding-bottom: 0;
+        margin-top: 4px;
+        text-align: left;
+      }
+
+      tbody td.td-actions::before {
+        content: none;
+      }
+
+      .action-group {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+      }
+
+      .btn-row {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ปรับปุ่มหลักอื่นๆ ให้กดง่ายในจอแคบ */
+      .tab-btn,
+      #refreshBtn,
+      .btn-clear-search,
+      .modal-footer button {
+        min-height: 44px;
+      }
     }
   </style>
 </head>
@@ -529,27 +750,74 @@
       <button id="refreshBtn" onclick="fetchBorrowData()">รีเฟรชข้อมูล</button>
     </header>
 
-    <!-- ฟอร์มเพิ่มรายการยืมใหม่ -->
-    <section class="form-card" aria-label="ฟอร์มบันทึกการยืม">
-      <div class="form-title">บันทึกการยืมอุปกรณ์ใหม่</div>
-      <form id="borrowForm" onsubmit="handleBorrowSubmit(event)" novalidate>
-        <div class="form-grid">
+    <!-- เมนูแท็บ -->
+    <nav class="tab-nav" role="tablist" aria-label="เมนูการทำงาน">
+      <button type="button" id="tabBorrowBtn" class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('borrow')">บันทึกการยืม</button>
+      <button type="button" id="tabSearchBtn" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('search')">ค้นหารายการ</button>
+    </nav>
+
+    <!-- แท็บที่ 1: ฟอร์มเพิ่มรายการยืมใหม่ -->
+    <div id="tabBorrowPanel" class="tab-panel active" role="tabpanel" aria-labelledby="tabBorrowBtn">
+      <section class="form-card" aria-label="ฟอร์มบันทึกการยืม">
+        <div class="form-title">บันทึกการยืมอุปกรณ์ใหม่</div>
+        <form id="borrowForm" onsubmit="handleBorrowSubmit(event)" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="itemInput">ของที่ยืม (Item)</label>
+              <input type="text" id="itemInput" name="item" placeholder="เช่น โน้ตบุ๊ก, โปรเจกเตอร์">
+              <div id="itemError" class="field-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="borrowerInput">ผู้ยืม (Borrower)</label>
+              <input type="text" id="borrowerInput" name="borrower" placeholder="เช่น สมชาย ใจดี">
+              <div id="borrowerError" class="field-error"></div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-submit">บันทึก</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- แท็บที่ 2: ค้นหารายการ -->
+    <div id="tabSearchPanel" class="tab-panel" role="tabpanel" aria-labelledby="tabSearchBtn">
+      <section class="form-card" aria-label="ฟอร์มค้นหารายการยืม-คืน">
+        <div class="form-title">ค้นหารายการยืม-คืนจากฐานข้อมูล</div>
+        <div class="search-grid">
           <div class="form-group">
-            <label for="itemInput">ของที่ยืม (Item)</label>
-            <input type="text" id="itemInput" name="item" placeholder="เช่น โน้ตบุ๊ก, โปรเจกเตอร์">
-            <div id="itemError" class="field-error"></div>
+            <label for="searchKeywordInput">ผู้ยืม / ของที่ยืม (Borrower &amp; Item)</label>
+            <input type="text" id="searchKeywordInput" placeholder="พิมพ์คำค้นหา เช่น สมชาย หรือ โน้ตบุ๊ก">
           </div>
 
           <div class="form-group">
-            <label for="borrowerInput">ผู้ยืม (Borrower)</label>
-            <input type="text" id="borrowerInput" name="borrower" placeholder="เช่น สมชาย ใจดี">
-            <div id="borrowerError" class="field-error"></div>
+            <label for="searchDateFromInput">วันที่ยืมตั้งแต่</label>
+            <input type="date" id="searchDateFromInput">
           </div>
 
-          <button type="submit" id="submitBtn" class="btn-submit">บันทึก</button>
+          <div class="form-group">
+            <label for="searchDateToInput">ถึงวันที่</label>
+            <input type="date" id="searchDateToInput">
+          </div>
+
+          <div class="form-group">
+            <label for="searchStatusSelect">สถานะ</label>
+            <select id="searchStatusSelect">
+              <option value="">ทั้งหมด</option>
+              <option value="ยืมอยู่">ยืมอยู่</option>
+              <option value="คืนแล้ว">คืนแล้ว</option>
+            </select>
+          </div>
         </div>
-      </form>
-    </section>
+
+        <div class="search-meta-bar">
+          <div id="searchCountText" class="search-count">พร้อมค้นหา</div>
+          <button type="button" class="btn-clear-search" onclick="clearSearchFilters()">ล้างตัวกรอง</button>
+        </div>
+
+        <div id="searchQueryPreview" class="query-preview">คำสั่งที่ส่งไป: รอการค้นหา</div>
+      </section>
+    </div>
 
     <!-- แถบแจ้งเตือนรายการที่เพิ่งบันทึก -->
     <div id="borrowToast" class="borrow-toast" role="status" aria-live="polite">
@@ -670,6 +938,18 @@
     const lucyAdDrawer = document.getElementById('lucyAdDrawer');
     const lucyMenuBtn = document.getElementById('lucyMenuBtn');
 
+    // Elements สำหรับแท็บและฟอร์มค้นหา
+    const tabBorrowBtn = document.getElementById('tabBorrowBtn');
+    const tabSearchBtn = document.getElementById('tabSearchBtn');
+    const tabBorrowPanel = document.getElementById('tabBorrowPanel');
+    const tabSearchPanel = document.getElementById('tabSearchPanel');
+    const searchKeywordInput = document.getElementById('searchKeywordInput');
+    const searchDateFromInput = document.getElementById('searchDateFromInput');
+    const searchDateToInput = document.getElementById('searchDateToInput');
+    const searchStatusSelect = document.getElementById('searchStatusSelect');
+    const searchCountText = document.getElementById('searchCountText');
+    const searchQueryPreview = document.getElementById('searchQueryPreview');
+
     // Elements สำหรับ Modal แก้ไข
     const editModal = document.getElementById('editModal');
     const editIdInput = document.getElementById('editIdInput');
@@ -680,8 +960,10 @@
     const editBorrowerError = document.getElementById('editBorrowerError');
     const editSubmitBtn = document.getElementById('editSubmitBtn');
 
-    // เก็บข้อมูลล่าสุดไว้ใช้อ้างอิงตอนกดแก้ไข
+    // เก็บข้อมูลล่าสุดไว้ใช้อ้างอิงตอนกดแก้ไข และเก็บสถานะแท็บ/ตัวจับเวลาค้นหา
     let currentRows = [];
+    let activeTab = 'borrow';
+    let searchDebounceTimer = null;
 
     function showError(message, detail = '') {
       errorMessage.textContent = message;
@@ -761,6 +1043,21 @@
         .replace(/'/g, '&#39;');
     }
 
+    function escapeRegExp(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // ไฮไลต์คำค้นหาเมื่ออยู่ในแท็บค้นหาและมีการพิมพ์คำค้น
+    function highlightText(value, keyword) {
+      const safeText = escapeHTML(value);
+      const trimmed = String(keyword || '').trim();
+      if (activeTab !== 'search' || !trimmed) {
+        return safeText;
+      }
+      const regex = new RegExp(`(${escapeRegExp(trimmed)})`, 'gi');
+      return safeText.replace(regex, '<mark class="search-highlight">$1</mark>');
+    }
+
     function formatDate(dateString) {
       if (!dateString) return '-';
       const date = new Date(dateString);
@@ -784,6 +1081,78 @@
         cls += ' returned';
       }
       return `<span class="${cls}">${text}</span>`;
+    }
+
+    // สลับแท็บระหว่าง "บันทึกการยืม" และ "ค้นหารายการ"
+    function switchTab(tabName) {
+      activeTab = tabName === 'search' ? 'search' : 'borrow';
+      const isSearch = activeTab === 'search';
+
+      tabBorrowBtn.classList.toggle('active', !isSearch);
+      tabBorrowBtn.setAttribute('aria-selected', String(!isSearch));
+      tabBorrowPanel.classList.toggle('active', !isSearch);
+
+      tabSearchBtn.classList.toggle('active', isSearch);
+      tabSearchBtn.setAttribute('aria-selected', String(isSearch));
+      tabSearchPanel.classList.toggle('active', isSearch);
+
+      fetchBorrowData();
+    }
+
+    function clearSearchFilters() {
+      searchKeywordInput.value = '';
+      searchDateFromInput.value = '';
+      searchDateToInput.value = '';
+      searchStatusSelect.value = '';
+      if (searchDebounceTimer) {
+        clearTimeout(searchDebounceTimer);
+      }
+      fetchBorrowData();
+    }
+
+    function scheduleSearchFetch() {
+      if (searchDebounceTimer) {
+        clearTimeout(searchDebounceTimer);
+      }
+      searchDebounceTimer = setTimeout(() => {
+        fetchBorrowData();
+      }, 300);
+    }
+
+    // สร้าง Endpoint สำหรับกรองฝั่งฐานข้อมูล Supabase ตามเงื่อนไขที่ไม่ว่าง
+    function buildQueryEndpoint() {
+      const base = `${SUPABASE_REST_URL}${TABLE_NAME}`;
+      const params = [];
+      params.push('select=id,item,borrower,status,created_at');
+
+      if (activeTab === 'search') {
+        const keyword = searchKeywordInput.value.trim();
+        const dateFrom = searchDateFromInput.value;
+        const dateTo = searchDateToInput.value;
+        const status = searchStatusSelect.value;
+
+        if (keyword) {
+          const pattern = `*${keyword}*`;
+          params.push(`or=(item.ilike.${encodeURIComponent(pattern)},borrower.ilike.${encodeURIComponent(pattern)})`);
+        }
+
+        if (dateFrom) {
+          const startIso = new Date(`${dateFrom}T00:00:00`).toISOString();
+          params.push(`created_at=gte.${encodeURIComponent(startIso)}`);
+        }
+
+        if (dateTo) {
+          const endIso = new Date(`${dateTo}T23:59:59.999`).toISOString();
+          params.push(`created_at=lte.${encodeURIComponent(endIso)}`);
+        }
+
+        if (status) {
+          params.push(`status=eq.${encodeURIComponent(status)}`);
+        }
+      }
+
+      params.push('order=created_at.desc');
+      return `${base}?${params.join('&')}`;
     }
 
     // เปิด Modal ฟอร์มแก้ไขพร้อมใส่ค่าเดิม
@@ -1051,7 +1420,13 @@
       refreshBtn.disabled = true;
       tableBody.innerHTML = '<tr><td colspan="6" class="state-message">กำลังโหลดข้อมูล...</td></tr>';
 
-      const endpoint = `${SUPABASE_REST_URL}${TABLE_NAME}?select=id,item,borrower,status,created_at&order=created_at.desc`;
+      const endpoint = buildQueryEndpoint();
+      const decodedQuery = decodeURIComponent(endpoint);
+
+      if (activeTab === 'search') {
+        searchCountText.textContent = 'กำลังค้นหา...';
+        searchQueryPreview.textContent = `คำสั่งที่ส่งไป: GET ${decodedQuery}`;
+      }
 
       try {
         const response = await fetch(endpoint, {
@@ -1075,27 +1450,41 @@
           const errMsg = (data && data.message) ? data.message : `HTTP Error ${response.status} (${response.statusText})`;
           showError(`ดึงข้อมูลไม่สำเร็จ: ${errMsg}`, data || responseText);
           tableBody.innerHTML = '<tr><td colspan="6" class="state-message">ไม่สามารถแสดงข้อมูลได้</td></tr>';
+          if (activeTab === 'search') {
+            searchCountText.textContent = 'ค้นหาไม่สำเร็จ';
+          }
           return;
         }
 
         if (!Array.isArray(data) || data.length === 0) {
           currentRows = [];
-          tableBody.innerHTML = '<tr><td colspan="6" class="state-message">ไม่พบรายการข้อมูลในตาราง</td></tr>';
+          const emptyMsg = activeTab === 'search'
+            ? 'ไม่พบรายการที่ตรงกับเงื่อนไขการค้นหา'
+            : 'ไม่พบรายการข้อมูลในตาราง';
+          tableBody.innerHTML = `<tr><td colspan="6" class="state-message">${emptyMsg}</td></tr>`;
+          if (activeTab === 'search') {
+            searchCountText.textContent = 'พบ 0 รายการ';
+          }
           return;
         }
 
         currentRows = data;
+        const keyword = searchKeywordInput.value.trim();
+
+        if (activeTab === 'search') {
+          searchCountText.textContent = `พบ ${data.length} รายการ`;
+        }
 
         tableBody.innerHTML = data.map(row => {
           const isReturned = String(row.status || '').trim() === 'คืนแล้ว';
           return `
             <tr>
-              <td>${escapeHTML(row.id)}</td>
-              <td><strong>${escapeHTML(row.item)}</strong></td>
-              <td>${escapeHTML(row.borrower)}</td>
-              <td>${getStatusBadge(row.status)}</td>
-              <td>${formatDate(row.created_at)}</td>
-              <td>
+              <td data-label="ID">${escapeHTML(row.id)}</td>
+              <td data-label="ของที่ยืม"><strong>${highlightText(row.item, keyword)}</strong></td>
+              <td data-label="ผู้ยืม"><span>${highlightText(row.borrower, keyword)}</span></td>
+              <td data-label="สถานะ">${getStatusBadge(row.status)}</td>
+              <td data-label="วันที่สร้าง"><span>${formatDate(row.created_at)}</span></td>
+              <td class="td-actions">
                 <div class="action-group">
                   <button type="button" class="btn-row btn-edit" onclick="openEditModal(${Number(row.id)})">แก้ไข</button>
                   <button type="button" class="btn-row btn-status" onclick="handleStatusReturn(${Number(row.id)}, this)" ${isReturned ? 'disabled' : ''}>คืนแล้ว</button>
@@ -1109,10 +1498,18 @@
       } catch (err) {
         showError('เกิดข้อผิดพลาดระหว่างการดึงข้อมูล (Network / Runtime Error)', err.stack || err.message);
         tableBody.innerHTML = '<tr><td colspan="6" class="state-message">ไม่สามารถแสดงข้อมูลได้</td></tr>';
+        if (activeTab === 'search') {
+          searchCountText.textContent = 'เกิดข้อผิดพลาด';
+        }
       } finally {
         refreshBtn.disabled = false;
       }
     }
+
+    searchKeywordInput.addEventListener('input', scheduleSearchFetch);
+    searchDateFromInput.addEventListener('change', scheduleSearchFetch);
+    searchDateToInput.addEventListener('change', scheduleSearchFetch);
+    searchStatusSelect.addEventListener('change', scheduleSearchFetch);
 
     document.addEventListener('DOMContentLoaded', fetchBorrowData);
   </script>
